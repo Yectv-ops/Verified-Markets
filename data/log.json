@@ -1,0 +1,26 @@
+[
+  {
+    "date": "2026-12-03",
+    "slug": "2026-12-03-buffett",
+    "status": "published",
+    "format": "breaking / investors",
+    "title": "Warren Buffett Dies at 96: His Record in Numbers",
+    "topic": "Warren Buffett's death (1 Dec 2026) and his record: 1965 Berkshire, 19.7% vs 10.5% CAGR 1965-2025, $100 -> $6.1M vs $46,161, Greg Abel CEO 2026, 'Be fearful when others are greedy' (NYT 2008)",
+    "sources": [
+      "https://www.berkshirehathaway.com/news/dec0126.pdf",
+      "https://www.berkshirehathaway.com/letters/2025ltr.pdf",
+      "https://abcnews.com/US/warren-buffett-legendary-investor-philanthropist-dies-age-96/story?id=138581758",
+      "https://money.cnn.com/2008/10/17/news/economy/buffett_op_ed/"
+    ],
+    "buffer_post_id": "6b10cc8af2ff418fa89d6aa9",
+    "video_url": "https://raw.githubusercontent.com/Yectv-ops/verified-markets/media/videos/2026-12-03-buffett.mp4",
+    "duration_s": 48.0
+  },
+  {
+    "date": "2026-12-03",
+    "slug": "trial-2026-12-02-us-close",
+    "status": "trial only, NOT published",
+    "format": "daily US close",
+    "topic": "Wed 2 Dec 2026 close: Dow 7th straight gain (51,257.32, +0.63%), Nasdaq -0.45%, S&P 500 -0.04%, Nvidia about -3% after lawmakers' account of Huang's closed-door House interview, health care led"
+  }
+]

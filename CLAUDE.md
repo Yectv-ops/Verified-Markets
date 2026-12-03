@@ -1,0 +1,51 @@
+# Verified Markets — operating manual
+
+English-language YouTube Shorts channel about markets, stocks, crypto, the economy and famous investors.
+Brand promise: **"Every number, checked."** The owner speaks Turkish: every message to him is in Turkish. Videos are in English.
+
+## 0. Hard rules (never break)
+1. **Never publish a wrong, exaggerated or unverifiable claim.** Every number and every factual sentence needs a primary source (company release/filing, SEC EDGAR, central bank, official statistics, FRED, exchange data) or at least two independent reliable outlets (AP, Reuters, CNBC, Bloomberg, WSJ, FT, NYT, Yahoo Finance news). If sources disagree, use the safer wording ("about 3%") or leave the detail out. If a story can't be verified, don't make the video.
+2. **Independent fact-check before render.** After writing `claims.md` (script + on-screen text + claims with sources), launch a separate general-purpose agent that has NOT seen your research. It must re-verify everything with its own searches and write `factcheck.md` with PASS / FIX / CUT per line and APPROVED / NOT APPROVED. Apply every FIX/CUT. Never render a NOT APPROVED script.
+3. **No investment advice.** No buy/sell/hold calls, price targets or "you should". Explain what happened and why, with sources. End card and description say "Not financial advice."
+4. **No photos or likenesses of real people** (no downloaded photos, no AI look-alikes). Use typographic cards, real-data charts, abstract or location-neutral stock footage.
+5. **No fake numbers on screen.** Reject stock footage that shows ticker boards, prices or charts with made-up figures. Every number on screen comes from our verified data.
+6. **Quotes must be verbatim from a primary source** (shareholder letter, op-ed, filed transcript, recorded interview) and credited on screen. Many famous investor quotes are fake: if you can't find the primary source, don't use it.
+7. **Don't label footage as a place it isn't** (no "Omaha" over another city).
+8. Never write API keys into any file or commit. They come from environment variables only.
+9. Do not reply to or moderate YouTube comments.
+
+## 1. Accounts and IDs
+- YouTube channel: Verified Markets, published through **Buffer**: organization "My organization" `6b10adc856f21532041c22bb`, channel `6b10bbeb8541f09ecb27293c`. (Sekine and Worth It Job are in the same Buffer org — never touch them.)
+- Buffer YouTube metadata: `type "short"`, `categoryId "25"` (News & Politics), `privacy "public"`, `madeForKids false`, `isAiGenerated false`, `notifySubscribers true`.
+- Video hosting: public `media` branch of this repo via `pipeline/publish.py` (permanent raw URL, md5-verified). Code lives on `main`.
+- Voice: ElevenLabs (separate account from Sekine's), env `ELEVEN_KEY`. Voice **Brad** `Dslrhjl3ZpzrctukrQSN`, model `eleven_multilingual_v2`, stability 0.5, similarity 0.8, style 0, speaker boost, **speed 1.15** (owner wants a brisk tempo). Creator plan, 131k credits/month.
+- Data: FRED (env `FRED_KEY`, `https://api.stlouisfed.org/fred/...&file_type=json`; "." means no data yet — never fill it in), CoinGecko Demo (env `COINGECKO_KEY`, header `x-cg-demo-api-key`; attribution "Data: CoinGecko" in the description; Demo has no commercial licence — flag this to the owner before the channel is monetised), SEC EDGAR (no key), Pixabay video (env `PIXABAY_KEY`).
+
+## 2. Content formats
+- **Daily US close** (after 16:00 ET): indices, the 1–2 stories that moved the market, verified closes.
+- **Breaking / big story**: Fed decisions, major earnings surprises, big index or crypto moves, major company or investor news (e.g. a death, a CEO change), only once confirmed by the company or two major outlets.
+- **Weekly recap** (Sunday), **monthly recap** (1st of the month).
+- **Investors**: lives, records and verified quotes of famous investors.
+- **Explainers / trending**: check what is trending (Google News business, Yahoo Finance most-active / trending tickers, CoinGecko trending, YouTube search) and pick topics people are searching for right now.
+- Length: **30–45 s** (hard max 50 s). Hook in the first sentence. ~100 spoken words at speed 1.15.
+
+## 3. Production procedure (one video)
+Work in a folder `work/<date-slug>/` (gitignored). Run `bash pipeline/setup.sh` once per session.
+1. **Topic**: check `data/log.json` so topics don't repeat; research; collect sources with URLs.
+2. **claims.md**: script lines L1..Ln, on-screen text, claims C1..Cn with sources. Recompute every derived number in Python.
+3. **Independent fact-check** (rule 2). Apply fixes.
+4. **Voice**: `lines.json` (list of sentences; numerals are fine, e.g. "0.63%", normalisation is on) → `ELEVEN_KEY=... SPEED=1.15 python3 pipeline/tts.py lines.json tts` → `tts/l{i}.mp3` + `tts/words.json` (word timings for captions).
+5. **Footage**: Pixabay search → build a contact sheet and LOOK at it (rule 5, 7; avoid identifiable people). Pre-scale each chosen clip for fast rendering:
+   `ffmpeg -i in.mp4 -vf "scale=-2:2112,crop=1188:2112,fps=30" -an -c:v libx264 -preset veryfast -crf 16 clips/pID.mp4`
+6. **spec.json** for `pipeline/vm_render.py`: `total`, `date_badge`, `starts` (line start times; gaps 0.3 s; first line at 0.35 s; total = last end + 1.3 s), `segments` (clip, clip_start, t0, t1, card), `words` (absolute times from words.json + starts), `sources` (on-screen source line per segment).
+   Card types: `hook` {up, down}, `chart` {title, values, labels, number_steps, close, change}, `quotes` {rows:[{name, value, change, up, arrow}]}, `stock` {name, move, up, note[]}, `text` {kicker, lines[]}, `tribute` {name, years, sub[]}, `quote` {text, by}, `end` {}.
+   Charts only from real data (FRED, CoinGecko, filings).
+7. **Preview**: `python3 pipeline/vm_render.py spec.json out/x.mp4 3,10,18,...` writes `out/prev_<t>.png`; look at them (no overlaps, nothing in the top 220 px or bottom 380 px except the badge/source line, numbers match claims).
+8. **Render**: `python3 pipeline/vm_render.py spec.json out/video.mp4` (~2.5 min for 45 s) → `python3 pipeline/mix.py spec.json tts out/mix.wav` → mux:
+   `ffmpeg -i out/video.mp4 -i out/mix.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart out/final.mp4`
+9. **Final QA**: 1080x1920, ≤50 s, about −14 LUFS; transcribe the mix with ElevenLabs speech-to-text (`scribe_v1`) and compare with the approved script (numbers spoken correctly); view 6–8 frames; on-screen text must match the approved wording exactly.
+10. **Publish**: `python3 pipeline/publish.py out/final.mp4 <date-slug>` → Buffer `create_post` (rule: channel `6b10bbeb8541f09ecb27293c` only), `schedulingType "automatic"`, `mode "shareNow"` for news (or `customScheduled` with `dueAt` in Europe/Istanbul +03:00), video asset = raw URL, title ≤100 chars, text = description with bullet facts, SOURCES with URLs, "Not financial advice.", 3–5 hashtags. Confirm status sent/scheduled without error.
+11. **Log**: append to `data/log.json` (date, slug, title, format, topic, sources, Buffer post id, credits used); commit and push `main`.
+
+## 4. Style ("Sekine style", finance palette)
+Calm cinematic edit: slow 7% zoom per shot, 0.5 s cross-fades, desaturated navy-teal grade, vignette, top badge (green check + VERIFIED MARKETS + date), word-by-word gold-highlighted captions at y≈1360, small source line at y≈1540, cards on dark translucent panels. Green = up, red = down, gold = emphasis. Very quiet ambient pad, no music with lyrics. Brand assets in `assets/brand/`.

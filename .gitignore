@@ -1,0 +1,9 @@
+work/
+out/
+fonts/
+clips/
+tts/
+*.mp4
+*.mp3
+*.wav
+.env
