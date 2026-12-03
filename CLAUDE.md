@@ -67,3 +67,17 @@ Calm cinematic edit: slow 7% zoom per shot, 0.5 s cross-fades, desaturated navy-
 - **Alerts**: the owner wants a Turkish SendUserMessage + PushNotification immediately when anything fails, a video is CUT/NOT APPROVED, a slot is skipped, or Buffer/GitHub errors. Never end a run silently after a failure. A breaking-news scan that finds nothing new ends quietly (no message).
 - **Weekly media prune** (every Sunday, done by the stats + health run, or by the first Verified Markets run of the day if the stats run skipped it): run `python3 pipeline/prune_media.py --dry-run`, check in Buffer (`list_posts`, this channel) that every video it would drop is already `sent`; pass any still-scheduled video with `--keep videos/<file>.mp4`; then run it without `--dry-run`. It keeps the last 7 days and force-pushes a fresh `media` branch. Note the result in `data/stats.json`.
 - **Media branch size**: every MP4 (~15–25 MB) stays in the `media` branch history. The stats task reports its size (`git count-objects -vH` on a fresh clone of `media`); warn the owner above 3 GB (GitHub's soft limit is 5 GB) so old videos can be pruned (only once Buffer shows them as sent).
+
+## 6. Skills, trends and audio (owner's decisions, 4 Dec 2026)
+### Skills
+The owner's Claude account has the yt-* YouTube skills (names like `yt-script`, `yt-package`, `yt-seo`, `yt-viral`, possibly prefixed `anthropic-skills:`). In every PRODUCTION run, if the Skill tool lists them, load and use them:
+- **yt-script**: after research, generate at least 3 hook options with it, score them, and pick the best one that fits this channel's rules; use its retention-beat structure for the script.
+- **yt-package**: run every title through it before publishing (truncation, duplication, vagueness, natural English). For Shorts the "thumbnail" is frame 0: check the first-frame text with it too.
+- **yt-seo**: write the first two lines of the description and the tags with it, aimed at what a viewer would actually search.
+- **Weekly trends**: a weekly scheduled task writes `data/trends.md` (what is working in this niche right now, found with yt-viral and the YouTube Data API). Read it before choosing topics and hooks.
+Channel hard rules (facts, sources, length limits, language, no guarantees, credit budgets) always win over a skill's suggestion. Never let a skill spend vidIQ credits. If the skills are not available in a run, continue without them and mention it in the report.
+
+### Audio library
+ElevenLabs-generated with this channel's account (paid plan, commercial use OK). These replace the old synthesized pad in pipeline/mix.py (keep the pad only as a fallback if a file is missing; update mix.py and commit):
+- `assets/audio/music/vm_bed_1.mp3` (focused, slightly tense electronic, 110 BPM) for news and the daily close; `vm_bed_2.mp3` (warm lo-fi, 95 BPM) for evergreen explainers and investor lessons; `vm_factcheck.mp3` (suspense, detective feel) for "Verified or Not?". 60 s instrumental beds at -18 LUFS; mix ~20–24 dB under the voice, fade in 0.3 s / out 1 s, trim to length.
+- `assets/audio/sfx/*.wav` (peak -1 dBFS): `whoosh_soft`/`whoosh_fast` scene changes, `tick_number` a number lands, `counter_ticks` count-ups, `rise_tone`/`fall_tone` up/down moves, `notify_ding` breaking news open, `stamp_thunk` the Verified-or-Not stamp, `error_buzz` a FALSE verdict. Effects ~12–16 dB under the voice, never over a key spoken number, at most one per second. Section 4's "very quiet ambient pad" note is replaced by this.
