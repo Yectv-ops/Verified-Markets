@@ -47,5 +47,14 @@ Work in a folder `work/<date-slug>/` (gitignored). Run `bash pipeline/setup.sh` 
 10. **Publish**: `python3 pipeline/publish.py out/final.mp4 <date-slug>` → Buffer `create_post` (rule: channel `6b10bbeb8541f09ecb27293c` only), `schedulingType "automatic"`, `mode "shareNow"` for news (or `customScheduled` with `dueAt` in Europe/Istanbul +03:00), video asset = raw URL, title ≤100 chars, text = description with bullet facts, SOURCES with URLs, "Not financial advice.", 3–5 hashtags. Confirm status sent/scheduled without error.
 11. **Log**: append to `data/log.json` (date, slug, title, format, topic, sources, Buffer post id, credits used); commit and push `main`.
 
+## 5. Automation (owner's decisions, 3 Dec 2026)
+- **Volume**: at least 2 videos every day, no upper limit. Extra videos whenever a confirmed breaking/big story appears.
+- **Auto-publish**: no owner approval step. A video is published only if the independent fact-check says APPROVED and final QA passes. NOT APPROVED = no video (alert the owner).
+- Scheduled tasks (America/New_York): morning video daily ~08:20; afternoon video daily ~16:25 (weekdays = daily US close, weekends = second topic); breaking-news scans at 07:47, 10:47, 13:47, 19:47, 22:47; stats report daily 11:38 Europe/Istanbul.
+- **No duplicates**: before choosing a topic, read `data/log.json` AND Buffer `list_posts` (this channel, last 3 days). A story already covered is only redone if there is a materially new, confirmed development.
+- **Concurrent runs**: several tasks write `data/log.json`. Always `git pull --rebase` (bounded depth) right before committing and pushing; on conflict keep both sides' entries.
+- **ElevenLabs credit guard**: before TTS, `curl -s -H "xi-api-key: $ELEVEN_KEY" https://api.elevenlabs.io/v1/user/subscription` → remaining = character_limit − character_count. Keep a ~2 videos/day reserve until the reset; if remaining < 3,000, make no extra (breaking) videos and alert the owner. Never use the ElevenLabs MCP connector for this channel's voice or credits (it is a different account); use the API key.
+- **Alerts**: the owner wants a Turkish SendUserMessage + PushNotification immediately when anything fails, a video is CUT/NOT APPROVED, a slot is skipped, or Buffer/GitHub errors. Never end a run silently after a failure. A breaking-news scan that finds nothing new ends quietly (no message).
+
 ## 4. Style ("Sekine style", finance palette)
 Calm cinematic edit: slow 7% zoom per shot, 0.5 s cross-fades, desaturated navy-teal grade, vignette, top badge (green check + VERIFIED MARKETS + date), word-by-word gold-highlighted captions at y≈1360, small source line at y≈1540, cards on dark translucent panels. Green = up, red = down, gold = emphasis. Very quiet ambient pad, no music with lyrics. Brand assets in `assets/brand/`.
