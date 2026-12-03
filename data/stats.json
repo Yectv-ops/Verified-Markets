@@ -1,1 +1,52 @@
-[]
+[
+  {
+    "snapshot_at": "2026-12-03T12:40:00Z",
+    "source": "buffer",
+    "channel": "6b10bbeb8541f09ecb27293c",
+    "note": "Buffer metrics last refreshed right after posting (01:59Z / 12:10Z); zeros are not real yet",
+    "posts": [
+      {
+        "buffer_post_id": "6b10cc8af2ff418fa89d6aa9",
+        "slug": "2026-12-03-buffett",
+        "sent_at": "2026-12-03T01:57:32Z",
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "eng_rate": 0,
+        "metrics_updated_at": "2026-12-03T01:59:01Z"
+      },
+      {
+        "buffer_post_id": "6b115bec5da6c0f64cb3189c",
+        "slug": "2026-12-03-bitcoin-quantum",
+        "sent_at": "2026-12-03T12:09:19Z",
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "eng_rate": 0,
+        "metrics_updated_at": "2026-12-03T12:10:39Z"
+      }
+    ],
+    "aggregate_7d": {
+      "posts": 2,
+      "views": 0,
+      "reactions": 0,
+      "comments": 0,
+      "metrics_updated_at": "2026-12-03T12:10:39Z"
+    },
+    "health": {
+      "midday_trigger": "not run yet (first run 2026-12-03 09:47 ET)",
+      "evening_trigger": "not run yet (first run 2026-12-03 16:25 ET)",
+      "videos_sent_24h": 2,
+      "buffer_errors": 0,
+      "overdue_scheduled": 0,
+      "elevenlabs": {
+        "used": 2447,
+        "limit": 131000,
+        "remaining": 128553,
+        "reset": "2027-01-03T01:03Z"
+      },
+      "media_videos_size": "48M",
+      "weekly_prune": "not Sunday, skipped"
+    }
+  }
+]
