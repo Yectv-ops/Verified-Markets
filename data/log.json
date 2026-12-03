@@ -22,5 +22,26 @@
     "status": "trial only, NOT published",
     "format": "daily US close",
     "topic": "Wed 2 Dec 2026 close: Dow 7th straight gain (51,257.32, +0.63%), Nasdaq -0.45%, S&P 500 -0.04%, Nvidia about -3% after lawmakers' account of Huang's closed-door House interview, health care led"
+  },
+  {
+    "date": "2026-12-03",
+    "slug": "2026-12-03-bitcoin-quantum",
+    "status": "published",
+    "format": "breaking / crypto",
+    "title": "Bitcoin Plunges 12% on Quantum-Security Fears: What Happened",
+    "topic": "BTC -12.5% 24h to $52,453 (CoinGecko 7:00 ET Dec 3), lowest since 2024; joint Big Tech post-quantum statement late Wed Dec 2; NSA on AI-disclosed crypto findings; NSA/CISA/ONCD 'not an immediate and widespread threat'; ETH -9.5%; >$1B bullish bets liquidated (CoinGlass via Bloomberg)",
+    "sources": [
+      "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "https://kfgo.com/2026/12/03/crypto-prices-sink-as-us-tech-companies-sound-quantum-security-alarm/",
+      "https://news.bloomberglaw.com/securities-law/bitcoin-hits-two-year-low-on-ai-cryptography-security-fears",
+      "https://www.cnbc.com/2026/12/03/bitcoin-btc-crypto-quantum-security-risks.html",
+      "https://www.coindesk.com/markets/2026/12/03/live-updates-bitcoin-nosedives-below-usd53-000-as-quantum-fears-grip-crypto",
+      "https://www.coingecko.com/en/coins/bitcoin"
+    ],
+    "buffer_post_id": "6b115bec5da6c0f64cb3189c",
+    "video_url": "https://raw.githubusercontent.com/Yectv-ops/verified-markets/media/videos/2026-12-03-bitcoin-quantum.mp4",
+    "duration_s": 45.66,
+    "credits_used": "~1,240 (2 TTS takes + STT)",
+    "eleven_remaining_after": 128553
   }
 ]
