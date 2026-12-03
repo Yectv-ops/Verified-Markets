@@ -47,7 +47,7 @@
  {
   "date": "2026-12-03",
   "slug": "2026-12-03-salesforce",
-  "status": "scheduled",
+  "status": "published",
   "format": "midday / earnings",
   "title": "Salesforce Posts Record Revenue, Stock Sinks ~10%: The Q4 Forecast Problem",
   "topic": "Salesforce Q3 FY27 (qtr ended Oct 31): record revenue $11.6B +13%, adj EPS $4.14 vs ~$3.45 est; Q4 guide $12.14-12.29B (+8-10%) vs $12.34B LSEG; FY guide low end raised to $46.25B-$46.4B; shares ~-10% after hours Dec 2",
@@ -64,6 +64,8 @@
   "duration_s": 45.86,
   "factcheck": "APPROVED (4 FIX applied)",
   "credits_used": 557,
-  "eleven_remaining_after": 127996
+  "eleven_remaining_after": 127996,
+  "sent_at": "2026-12-03T17:01:03Z",
+  "youtube_url": "https://www.youtube.com/shorts/_65azpFbON8"
  }
 ]
