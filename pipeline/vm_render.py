@@ -61,10 +61,11 @@ def card_chart(d, c, p):
     prog = ease((p - 0.3) / 1.6) * (len(pts) - 1)
     k = int(prog); fr = prog - k
     drawn = pts[:k + 1] + ([(pts[k][0] + (pts[k + 1][0] - pts[k][0]) * fr, pts[k][1] + (pts[k + 1][1] - pts[k][1]) * fr)] if k < len(pts) - 1 else [])
-    if len(drawn) > 1: d.line(drawn, fill=GREEN + (255,), width=8, joint='curve')
+    LC = RED if c.get('down') else GREEN  # optional 'down': true draws a falling series in red
+    if len(drawn) > 1: d.line(drawn, fill=LC + (255,), width=8, joint='curve')
     for i, (x, y) in enumerate(pts[:k + 1]):
         r = 11 if i == len(pts) - 1 else 7
-        d.ellipse((x - r, y - r, x + r, y + r), fill=GREEN + (255,) if i else MUTED + (255,))
+        d.ellipse((x - r, y - r, x + r, y + r), fill=LC + (255,) if i else MUTED + (255,))
         if i > 0 and c.get('number_steps'):
             d.text((x - 9, y - 52), str(i), font=FT['axis'], fill=WHITE + (int(220 * a),))
     for i, lab in enumerate(c['labels']):
@@ -73,7 +74,7 @@ def card_chart(d, c, p):
     if b > 0:
         d.text((120, 1170), c['close'], font=FT['numS'], fill=WHITE + (int(255 * b),))
         cw = d.textlength(c['change'], font=FT['numS'])
-        d.text((960 - cw, 1170), c['change'], font=FT['numS'], fill=GREEN + (int(255 * b),))
+        d.text((960 - cw, 1170), c['change'], font=FT['numS'], fill=LC + (int(255 * b),))
 
 def card_quotes(d, c, p):
     for j, q in enumerate(c['rows']):
@@ -154,7 +155,8 @@ def caption_layer(d, t):
     if not hasattr(caption_layer, 'chunks'):
         ch, cur = [], []
         for w in words:
-            if cur and (len(cur) >= 4 or w['line'] != cur[-1]['line'] or cur[-1]['w'][-1] in '.,?!'):
+            if cur and (len(cur) >= 4 or w['line'] != cur[-1]['line'] or cur[-1]['w'][-1] in '.,?!'
+                        or sum(len(x['w']) + 1 for x in cur) + len(w['w']) > 28):  # keep chunks inside 1080 px
                 ch.append(cur); cur = []
             cur.append(w)
         if cur: ch.append(cur)
