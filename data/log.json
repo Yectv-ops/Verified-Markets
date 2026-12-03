@@ -89,5 +89,27 @@
   "credits_used": 744,
   "eleven_remaining": 127641,
   "note": "Buffer YouTube limit = 3 posts per day (account TZ Europe/Istanbul); owner alerted"
+ },
+ {
+  "date": "2026-12-03",
+  "slug": "2026-12-03-us-close",
+  "status": "manual upload requested (Buffer 24h YouTube limit already reached: 3 sent posts; not sent to Buffer)",
+  "format": "daily US close",
+  "title": "Dow Snaps 7-Day Win Streak as Cybersecurity Stocks Soar | US Close Dec 3",
+  "topic": "US close Dec 3 2026: Dow -0.2% (ends 7-day streak), S&P +0.06%, Nasdaq +0.3%; cybersecurity surge (PANW, ZS ~+14%, CRWD >+13%) after NSA encryption warning; bitcoin 2-year low, MSTR ~-15%; Nvidia, Salesforce lower; Fed hike next week seen very likely",
+  "sources": [
+   "https://thestandard.com.hk/finance/article/350427/Wall-Street-ends-mixed-after-US-senators-grill-Nvidia-CEO",
+   "https://www.kiplinger.com/investing/stocks/dow-snaps-winning-streak-as-salesforce-nvidia-tumble-stock-market-today",
+   "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-crypto-encryption-nvidia-ceo-jensen-huang-173424234.html",
+   "https://stocktitan.net/articles/stock-market-today-live-december-3-2026",
+   "https://fred.stlouisfed.org/series/DJIA"
+  ],
+  "buffer_post_id": null,
+  "intended_slot": "2026-12-03T18:00:00-05:00",
+  "video_url": "https://raw.githubusercontent.com/Yectv-ops/verified-markets/media/videos/2026-12-03-us-close.mp4",
+  "duration_s": 49.3,
+  "factcheck": "APPROVED (L3/S3 fixed)",
+  "credits_used": 589,
+  "eleven_remaining": 127052
  }
 ]
