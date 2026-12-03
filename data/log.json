@@ -67,5 +67,27 @@
   "eleven_remaining_after": 127996,
   "sent_at": "2026-12-03T17:01:03Z",
   "youtube_url": "https://www.youtube.com/shorts/_65azpFbON8"
+ },
+ {
+  "date": "2026-12-03",
+  "slug": "2026-12-03-nvidia-huang-senate",
+  "status": "scheduled (shareNow refused: Buffer YouTube 3/day limit)",
+  "format": "breaking / company",
+  "title": "Nvidia CEO Tells Senate Its Chips Are Being Smuggled Into China",
+  "topic": "Jensen Huang Senate Banking Committee testimony Dec 3 2026: 'Regretfully, I do believe that computers are being smuggled with our chips in it'; customers' customers' customer; never intentionally diverted; Megaspeed (Singapore, former customer) no proof found, Nvidia investigating; Warren prosecution quote; NVDA fell >3% before testimony then recovered most (AP)",
+  "sources": [
+   "https://www.koreatimes.co.kr/world/20261204/jensen-huang-acknowledges-nvidia-chip-smuggling-in-bruising-senate-hearing",
+   "https://www.euronews.com/2026/12/03/nvidia-ceo-admits-chip-smuggling-overseas-during-us-senate-hearing",
+   "https://www.bostonglobe.com/2026/12/03/nation/nvidia-jensen-huang-senate-hearing-live-updates/",
+   "https://www.cbc.ca/news/world/livestory/nvidia-jensen-huang-us-senate-committee-testimony-alice-spy-9.7444733",
+   "https://www.cbsnews.com/news/jensen-huang-house-testimony-china-megaspeed-chips/"
+  ],
+  "buffer_post_id": "6b11bc91d78f0a3a17c0d884",
+  "due_at": "2026-12-03T16:05:00-05:00",
+  "video_url": "https://raw.githubusercontent.com/Yectv-ops/verified-markets/media/videos/2026-12-03-nvidia-huang-senate.mp4",
+  "duration_s": 46.7,
+  "credits_used": 744,
+  "eleven_remaining": 127641,
+  "note": "Buffer YouTube limit = 3 posts per day (account TZ Europe/Istanbul); owner alerted"
  }
 ]
