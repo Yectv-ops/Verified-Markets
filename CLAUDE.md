@@ -43,18 +43,24 @@ Work in a folder `work/<date-slug>/` (gitignored). Run `bash pipeline/setup.sh` 
 7. **Preview**: `python3 pipeline/vm_render.py spec.json out/x.mp4 3,10,18,...` writes `out/prev_<t>.png`; look at them (no overlaps, nothing in the top 220 px or bottom 380 px except the badge/source line, numbers match claims).
 8. **Render**: `python3 pipeline/vm_render.py spec.json out/video.mp4` (~2.5 min for 45 s) → `python3 pipeline/mix.py spec.json tts out/mix.wav` → mux:
    `ffmpeg -i out/video.mp4 -i out/mix.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart out/final.mp4`
-9. **Final QA**: 1080x1920, ≤50 s, about −14 LUFS; transcribe the mix with ElevenLabs speech-to-text (`scribe_v1`) and compare with the approved script (numbers spoken correctly); view 6–8 frames; on-screen text must match the approved wording exactly.
-10. **Publish**: `python3 pipeline/publish.py out/final.mp4 <date-slug>` → Buffer `create_post` (rule: channel `6b10bbeb8541f09ecb27293c` only), `schedulingType "automatic"`, `mode "shareNow"` for news (or `customScheduled` with `dueAt` in Europe/Istanbul +03:00), video asset = raw URL, title ≤100 chars, text = description with bullet facts, SOURCES with URLs, "Not financial advice.", 3–5 hashtags. Confirm status sent/scheduled without error.
+9. **Final QA**: 1080x1920, ≤50 s (aim 30–45 s), about −14 LUFS (`mix.py` does two-pass loudnorm); `python3 pipeline/stt_check.py out/final.mp4 lines.json` (ElevenLabs `scribe_v1`; similarity ≥0.93, check every number in the printed diff); view 6–8 frames; on-screen text must match the approved wording exactly.
+10. **Publish**: `python3 pipeline/publish.py out/final.mp4 <date-slug>` → Buffer `create_post` (rule: channel `6b10bbeb8541f09ecb27293c` only), `schedulingType "automatic"`, `mode "shareNow"` for breaking news, otherwise `customScheduled` with `dueAt` at the slot time in America/New_York (−05:00 winter / −04:00 summer; if the slot has already passed, `shareNow`), video asset = raw URL, title ≤100 chars, text = description with bullet facts, SOURCES with URLs, "Not financial advice.", 3–5 hashtags. Confirm status sent/scheduled without error.
 11. **Log**: append to `data/log.json` (date, slug, title, format, topic, sources, Buffer post id, credits used); commit and push `main`.
+
+## 4. Style ("Sekine style", finance palette)
+Calm cinematic edit: slow 7% zoom per shot, 0.5 s cross-fades, desaturated navy-teal grade, vignette, top badge (green check + VERIFIED MARKETS + date), word-by-word gold-highlighted captions at y≈1360, small source line at y≈1540, cards on dark translucent panels. Green = up, red = down, gold = emphasis. Very quiet ambient pad, no music with lyrics. Brand assets in `assets/brand/`.
 
 ## 5. Automation (owner's decisions, 3 Dec 2026)
 - **Volume**: at least 2 videos every day, no upper limit. Extra videos whenever a confirmed breaking/big story appears.
 - **Auto-publish**: no owner approval step. A video is published only if the independent fact-check says APPROVED and final QA passes. NOT APPROVED = no video (alert the owner).
-- Scheduled tasks (America/New_York): morning video daily ~08:20; afternoon video daily ~16:25 (weekdays = daily US close, weekends = second topic); breaking-news scans at 07:47, 10:47, 13:47, 19:47, 22:47; stats report daily 11:38 Europe/Istanbul.
+- **US audience timing** (all times America/New_York; Turkey = ET+8 in winter, +7 in summer):
+  - Midday video: task runs 09:47 daily, publishes **12:00 ET** (weekdays: biggest confirmed story of the morning incl. the open; Sat: crypto/investor/explainer; Sun: weekly recap; 1st: monthly recap).
+  - Evening video: task runs 16:25 daily, publishes **18:00 ET** (weekdays: daily US close; weekends/holidays: a second, different topic).
+  - Breaking-news scans: 06:47, 11:47, 14:47, 19:47, 22:47, published immediately (`shareNow`).
+  - Stats + health report: daily 07:38 ET.
+- **Buffer free plan limits** (whole org, shared with Sekine and Worth It Job): 3 channels (all used), max **10 scheduled posts** at once. Schedule only the next slot, never days ahead. If create_post is refused for the limit, use `shareNow` and alert the owner.
 - **No duplicates**: before choosing a topic, read `data/log.json` AND Buffer `list_posts` (this channel, last 3 days). A story already covered is only redone if there is a materially new, confirmed development.
 - **Concurrent runs**: several tasks write `data/log.json`. Always `git pull --rebase` (bounded depth) right before committing and pushing; on conflict keep both sides' entries.
 - **ElevenLabs credit guard**: before TTS, `curl -s -H "xi-api-key: $ELEVEN_KEY" https://api.elevenlabs.io/v1/user/subscription` → remaining = character_limit − character_count. Keep a ~2 videos/day reserve until the reset; if remaining < 3,000, make no extra (breaking) videos and alert the owner. Never use the ElevenLabs MCP connector for this channel's voice or credits (it is a different account); use the API key.
 - **Alerts**: the owner wants a Turkish SendUserMessage + PushNotification immediately when anything fails, a video is CUT/NOT APPROVED, a slot is skipped, or Buffer/GitHub errors. Never end a run silently after a failure. A breaking-news scan that finds nothing new ends quietly (no message).
-
-## 4. Style ("Sekine style", finance palette)
-Calm cinematic edit: slow 7% zoom per shot, 0.5 s cross-fades, desaturated navy-teal grade, vignette, top badge (green check + VERIFIED MARKETS + date), word-by-word gold-highlighted captions at y≈1360, small source line at y≈1540, cards on dark translucent panels. Green = up, red = down, gold = emphasis. Very quiet ambient pad, no music with lyrics. Brand assets in `assets/brand/`.
+- **Media branch size**: every MP4 (~15–25 MB) stays in the `media` branch history. The stats task reports its size (`git count-objects -vH` on a fresh clone of `media`); warn the owner above 3 GB (GitHub's soft limit is 5 GB) so old videos can be pruned (only once Buffer shows them as sent).
