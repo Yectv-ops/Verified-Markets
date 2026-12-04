@@ -48,5 +48,87 @@
       "media_videos_size": "48M",
       "weekly_prune": "not Sunday, skipped"
     }
+  },
+  {
+    "snapshot_at": "2026-12-04T12:39:00Z",
+    "source": "youtube_api",
+    "channel_id": "UCHIfmuMGyuePnBL0W1b6yhg",
+    "channel": {
+      "subscribers": 0,
+      "views": 706,
+      "videos": 5
+    },
+    "videos": [
+      {
+        "youtube_id": "SteVQcmhp_4",
+        "slug": "2026-12-04-openai-ai-selloff",
+        "title": "OpenAI Is Reportedly About 20% Behind Its Revenue Target",
+        "published_at": "2026-12-04T12:13:10Z",
+        "duration": "PT44S",
+        "views": 17,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "youtube_id": "3NYcT6uQjGo",
+        "slug": "2026-12-03-nvidia-huang-senate",
+        "title": "Nvidia CEO Tells Senate Its Chips Are Being Smuggled Into China",
+        "published_at": "2026-12-03T21:42:36Z",
+        "duration": "PT47S",
+        "views": 1,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "youtube_id": "_65azpFbON8",
+        "slug": "2026-12-03-salesforce",
+        "title": "Salesforce Posts Record Revenue, Stock Sinks ~10%: The Q4 Forecast Problem",
+        "published_at": "2026-12-03T17:01:27Z",
+        "duration": "PT46S",
+        "views": 11,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "youtube_id": "jga0GpThrbI",
+        "slug": "2026-12-03-bitcoin-quantum",
+        "title": "Bitcoin Plunges 12% on Quantum-Security Fears: What Happened",
+        "published_at": "2026-12-03T12:09:35Z",
+        "duration": "PT46S",
+        "views": 100,
+        "likes": 0,
+        "comments": 0
+      },
+      {
+        "youtube_id": "YnLYCr0WDV8",
+        "slug": "2026-12-03-buffett",
+        "title": "Warren Buffett Dies at 96: His Record in Numbers",
+        "published_at": "2026-12-03T01:57:57Z",
+        "duration": "PT49S",
+        "views": 604,
+        "likes": 7,
+        "comments": 1
+      }
+    ],
+    "health": {
+      "midday_trigger": "SUCCEEDED 2026-12-03T14:47Z",
+      "evening_trigger": "SUCCEEDED 2026-12-03T21:25Z",
+      "videos_published_24h": 3,
+      "buffer_errors": 0,
+      "overdue_scheduled": 0,
+      "not_on_youtube": [
+        "2026-12-03-us-close (manual upload requested, not uploaded)"
+      ],
+      "elevenlabs": {
+        "used": 9057,
+        "limit": 131000,
+        "remaining": 121943,
+        "reset": "2027-01-03T01:03Z",
+        "pace_per_day_approx": 6100,
+        "note": "~4,500 chars used outside VM between 3 Dec close and 4 Dec OpenAI video (Worth It Job shares the account)"
+      },
+      "media_videos_size": "149M",
+      "weekly_prune": "not Sunday, skipped"
+    }
   }
 ]
