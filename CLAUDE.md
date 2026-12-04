@@ -81,3 +81,22 @@ Channel hard rules (facts, sources, length limits, language, no guarantees, cred
 ElevenLabs-generated with this channel's account (paid plan, commercial use OK). These replace the old synthesized pad in pipeline/mix.py (keep the pad only as a fallback if a file is missing; update mix.py and commit):
 - `assets/audio/music/vm_bed_1.mp3` (focused, slightly tense electronic, 110 BPM) for news and the daily close; `vm_bed_2.mp3` (warm lo-fi, 95 BPM) for evergreen explainers and investor lessons; `vm_factcheck.mp3` (suspense, detective feel) for "Verified or Not?". 60 s instrumental beds at -18 LUFS; mix ~20–24 dB under the voice, fade in 0.3 s / out 1 s, trim to length.
 - `assets/audio/sfx/*.wav` (peak -1 dBFS): `whoosh_soft`/`whoosh_fast` scene changes, `tick_number` a number lands, `counter_ticks` count-ups, `rise_tone`/`fall_tone` up/down moves, `notify_ding` breaking news open, `stamp_thunk` the Verified-or-Not stamp, `error_buzz` a FALSE verdict. Effects ~12–16 dB under the voice, never over a key spoken number, at most one per second. Section 4's "very quiet ambient pad" note is replaced by this.
+
+## 7. Experiments and checks (owner's decisions, 4 Dec 2026)
+These come from the channel audit of 4 Dec 2026. Channel hard rules (section 0) always win.
+- **Hook A/B test (until 18 Dec)**: the midday video opens with an **open loop**: the hook states the surprising
+  fact and asks the question, but does not give the answer in the first sentence ("Salesforce just had its best
+  quarter ever. So why did the stock fall 10%?"); the answer comes in line 2–3. The evening video keeps the current
+  style (contrast stated in full). Record `"hook_type": "open_loop"` or `"stated"` in `data/log.json` for every video.
+  After 18 Dec the stats run compares the two groups and reports which one to keep.
+- **Voice model A/B test (until 18 Dec)**: the evening video uses `MODEL=eleven_v4` (newest ElevenLabs model, better
+  expressiveness; `pipeline/tts.py` handles it: v4 has no speed setting, so tts.py applies SPEED with ffmpeg and scales
+  the word timings). Midday and breaking videos keep `eleven_multilingual_v2`. Listen to the v4 take before rendering;
+  if it sounds worse or stt_check fails, rerun that video with the default model. Record `"tts_model"` in the log.
+  Credit cost per character is the same rule as before; the credit guard still applies.
+- **Title length**: titles **≤ 60 characters** (desktop search cuts near 60; the mobile Shorts feed shows ~40, so the
+  subject must come first). 63–74 character titles on 3 Dec were cut off.
+- **Caption reading speed** (part of step 9 Final QA): write the on-screen caption chunks to `out/captions.srt` (same
+  timings the renderer uses) and check them with the `caption-qa` skill if the Skill tool lists it (otherwise its
+  rule directly): **≤ 20 characters per second** per caption. A faster chunk is fixed by holding it on screen longer
+  (extend into the following gap) or splitting it; never by changing the approved wording.
