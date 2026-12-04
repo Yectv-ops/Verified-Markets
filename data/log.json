@@ -111,5 +111,31 @@
   "factcheck": "APPROVED (L3/S3 fixed)",
   "credits_used": 589,
   "eleven_remaining": 127052
+ },
+ {
+  "date": "2026-12-04",
+  "slug": "2026-12-04-openai-ai-selloff",
+  "status": "sent (shareNow)",
+  "format": "breaking / AI & markets",
+  "title": "OpenAI Is Reportedly About 20% Behind Its Revenue Target",
+  "topic": "WSJ: OpenAI ended November at ~$50B annualized revenue run rate, ~flat vs two months earlier, ~20% below internal Q4 target; OpenAI declined to comment; Nasdaq 100 futures ~-2% early Fri (Reuters -2.19% 4:55 a.m. ET); Nvidia/AMD/Micron lower premarket",
+  "sources": [
+   "https://finance.yahoo.com/technology/ai/articles/wall-st-futures-retreat-openai-103740450.html",
+   "https://ca.finance.yahoo.com/news/openai-falling-behind-internal-revenue-041201719.html",
+   "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-jobs-090432413.html",
+   "https://www.forbes.com/sites/siladityaray/2026/12/04/ai-stocks-slide-and-nasdaq-futures-fall-after-report-of-openais-revenue-woes/",
+   "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html"
+  ],
+  "buffer_post_id": "6b12ae34cb86ad79094e3360",
+  "sent_at": "2026-12-04T12:12:38Z",
+  "video_url": "https://raw.githubusercontent.com/Yectv-ops/verified-markets/media/videos/2026-12-04-openai-ai-selloff.mp4",
+  "duration_s": 43.3,
+  "hook_type": "stated",
+  "tts_model": "eleven_multilingual_v2",
+  "credits_used": 624,
+  "eleven_remaining": 121943,
+  "factcheck": "APPROVED with FIXes applied (about 20%, about 2%, Q4 target, title wording)",
+  "qa": "1080x1920, 43.3 s, -14.0 LUFS, stt similarity 0.972, captions max 18.7 cps, number table clean",
+  "look": "colder steel-blue grade with higher contrast; frame 0 = finished '~20% BELOW' hook card (no fade from black); scale-in cards, ~$50B count-up, red down-triangle list card; 14 shots all <=4 s; 1 s end card over chip clip; synthesized whoosh/tick/fall-tone SFX + fallback pad (assets/audio library missing in repo)"
  }
 ]
