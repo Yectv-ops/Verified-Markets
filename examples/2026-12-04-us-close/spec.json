@@ -1,0 +1,1027 @@
+{
+ "total": 44.71,
+ "date_badge": "DEC 4, 2026",
+ "starts": [
+  0.35,
+  5.091,
+  9.466,
+  14.677,
+  20.933,
+  26.849,
+  36.71,
+  40.798
+ ],
+ "segments": [
+  {
+   "clip": "clips/p13370.mp4",
+   "clip_start": 0,
+   "t0": 0,
+   "t1": 3.0,
+   "card": {
+    "type": "big",
+    "kicker": "US CLOSE \u00b7 DEC 4",
+    "name": "NVIDIA",
+    "move": "\u2248 \u22128%",
+    "sub": [
+     "led an AI stock sell-off"
+    ],
+    "p0": 1.0
+   }
+  },
+  {
+   "clip": "clips/p380334.mp4",
+   "clip_start": 0,
+   "t0": 3.0,
+   "t1": 5.1,
+   "card": {
+    "type": "text",
+    "kicker": "AI STOCKS",
+    "lines": [
+     "Nvidia led",
+     "the sell-off"
+    ]
+   }
+  },
+  {
+   "clip": "clips/p377885.mp4",
+   "clip_start": 0,
+   "t0": 5.1,
+   "t1": 7.3,
+   "card": {
+    "type": "text",
+    "kicker": "WHY NVIDIA FELL",
+    "lines": [
+     "Report: quarterly filing",
+     "could be delayed"
+    ]
+   }
+  },
+  {
+   "clip": "clips/p47222.mp4",
+   "clip_start": 0,
+   "t0": 7.3,
+   "t1": 9.4
+  },
+  {
+   "clip": "clips/p345428.mp4",
+   "clip_start": 0,
+   "t0": 9.4,
+   "t1": 13.0,
+   "card": {
+    "type": "text",
+    "kicker": "WALL STREET JOURNAL",
+    "lines": [
+     "OpenAI falling short",
+     "of its revenue target"
+    ]
+   }
+  },
+  {
+   "clip": "clips/p336755.mp4",
+   "clip_start": 0,
+   "t0": 13.0,
+   "t1": 14.6
+  },
+  {
+   "clip": "clips/p2860.mp4",
+   "clip_start": 0,
+   "t0": 14.6,
+   "t1": 18.0,
+   "card": {
+    "type": "quotes",
+    "rows": [
+     {
+      "name": "NASDAQ COMPOSITE",
+      "value": "\u22122.4%",
+      "change": "",
+      "up": false
+     },
+     {
+      "name": "S&P 500",
+      "value": "\u22121.5%",
+      "change": "",
+      "up": false
+     }
+    ]
+   }
+  },
+  {
+   "clip": "clips/p141606.mp4",
+   "clip_start": 0,
+   "t0": 18.0,
+   "t1": 20.9,
+   "card": {
+    "type": "chart",
+    "title": "S&P 500 \u00b7 daily close",
+    "values": [
+     7201.09,
+     7182.78,
+     7297.49,
+     7344.73,
+     7404.2,
+     7401.26,
+     7405.98,
+     7297.07
+    ],
+    "labels": [
+     "11/24",
+     "",
+     "11/27",
+     "",
+     "12/1",
+     "",
+     "",
+     "12/4"
+    ],
+    "close": "S&P 500",
+    "change": "\u22121.5%",
+    "down": true
+   }
+  },
+  {
+   "clip": "clips/p74585.mp4",
+   "clip_start": 0,
+   "t0": 20.9,
+   "t1": 24.0,
+   "card": {
+    "type": "text",
+    "kicker": "NOVEMBER JOBS REPORT",
+    "lines": [
+     "Economy unexpectedly",
+     "lost jobs"
+    ]
+   }
+  },
+  {
+   "clip": "clips/p199539.mp4",
+   "clip_start": 0,
+   "t0": 24.0,
+   "t1": 26.8
+  },
+  {
+   "clip": "clips/p5260.mp4",
+   "clip_start": 0,
+   "t0": 26.8,
+   "t1": 30.5,
+   "card": {
+    "type": "text",
+    "kicker": "WHY IT MATTERS TO YOU",
+    "lines": [
+     "A few tech giants =",
+     "a big slice of the S&P 500"
+    ]
+   }
+  },
+  {
+   "clip": "clips/p93204.mp4",
+   "clip_start": 0,
+   "t0": 30.5,
+   "t1": 34.0,
+   "card": {
+    "type": "text",
+    "kicker": "WHY IT MATTERS TO YOU",
+    "lines": [
+     "Your 401(k)",
+     "feels days like this"
+    ]
+   }
+  },
+  {
+   "clip": "clips/p47215.mp4",
+   "clip_start": 0,
+   "t0": 34.0,
+   "t1": 36.7
+  },
+  {
+   "clip": "clips/p102436.mp4",
+   "clip_start": 0,
+   "t0": 36.7,
+   "t1": 40.6,
+   "card": {
+    "type": "text",
+    "kicker": "NEXT WEEK",
+    "lines": [
+     "Fed meeting:",
+     "rate hike expected"
+    ]
+   }
+  },
+  {
+   "clip": "clips/p380334.mp4",
+   "clip_start": 3.0,
+   "t0": 40.6,
+   "t1": 43.7,
+   "card": {
+    "type": "text",
+    "kicker": "ALL EYES ON",
+    "lines": [
+     "one chipmaker"
+    ]
+   }
+  },
+  {
+   "clip": "clips/p13370.mp4",
+   "clip_start": 0.0,
+   "t0": 43.7,
+   "t1": 44.71,
+   "card": {
+    "type": "end"
+   }
+  }
+ ],
+ "words": [
+  {
+   "w": "Nvidia",
+   "t0": 0.35,
+   "t1": 0.837,
+   "line": 0
+  },
+  {
+   "w": "lost",
+   "t0": 0.976,
+   "t1": 1.115,
+   "line": 0
+  },
+  {
+   "w": "about",
+   "t0": 1.254,
+   "t1": 1.393,
+   "line": 0
+  },
+  {
+   "w": "8%",
+   "t0": 1.463,
+   "t1": 1.533,
+   "line": 0
+  },
+  {
+   "w": "today,",
+   "t0": 1.672,
+   "t1": 2.646,
+   "line": 0
+  },
+  {
+   "w": "leading",
+   "t0": 2.715,
+   "t1": 2.924,
+   "line": 0
+  },
+  {
+   "w": "a",
+   "t0": 2.993,
+   "t1": 3.063,
+   "line": 0
+  },
+  {
+   "w": "sell-off",
+   "t0": 3.133,
+   "t1": 3.48,
+   "line": 0
+  },
+  {
+   "w": "in",
+   "t0": 3.55,
+   "t1": 3.689,
+   "line": 0
+  },
+  {
+   "w": "AI",
+   "t0": 3.759,
+   "t1": 3.967,
+   "line": 0
+  },
+  {
+   "w": "stocks.",
+   "t0": 4.037,
+   "t1": 4.733,
+   "line": 0
+  },
+  {
+   "w": "It",
+   "t0": 5.091,
+   "t1": 5.3,
+   "line": 1
+  },
+  {
+   "w": "slid",
+   "t0": 5.369,
+   "t1": 5.717,
+   "line": 1
+  },
+  {
+   "w": "after",
+   "t0": 5.787,
+   "t1": 5.995,
+   "line": 1
+  },
+  {
+   "w": "a",
+   "t0": 6.065,
+   "t1": 6.134,
+   "line": 1
+  },
+  {
+   "w": "report",
+   "t0": 6.343,
+   "t1": 6.552,
+   "line": 1
+  },
+  {
+   "w": "that",
+   "t0": 6.621,
+   "t1": 6.691,
+   "line": 1
+  },
+  {
+   "w": "its",
+   "t0": 6.761,
+   "t1": 6.83,
+   "line": 1
+  },
+  {
+   "w": "quarterly",
+   "t0": 6.9,
+   "t1": 7.317,
+   "line": 1
+  },
+  {
+   "w": "filing",
+   "t0": 7.387,
+   "t1": 7.804,
+   "line": 1
+  },
+  {
+   "w": "could",
+   "t0": 7.874,
+   "t1": 8.013,
+   "line": 1
+  },
+  {
+   "w": "be",
+   "t0": 8.082,
+   "t1": 8.152,
+   "line": 1
+  },
+  {
+   "w": "delayed.",
+   "t0": 8.326,
+   "t1": 9.126,
+   "line": 1
+  },
+  {
+   "w": "Then",
+   "t0": 9.466,
+   "t1": 9.605,
+   "line": 2
+  },
+  {
+   "w": "the",
+   "t0": 9.675,
+   "t1": 9.744,
+   "line": 2
+  },
+  {
+   "w": "Wall",
+   "t0": 9.814,
+   "t1": 9.953,
+   "line": 2
+  },
+  {
+   "w": "Street",
+   "t0": 10.023,
+   "t1": 10.231,
+   "line": 2
+  },
+  {
+   "w": "Journal",
+   "t0": 10.301,
+   "t1": 10.649,
+   "line": 2
+  },
+  {
+   "w": "said",
+   "t0": 10.788,
+   "t1": 10.927,
+   "line": 2
+  },
+  {
+   "w": "OpenAI",
+   "t0": 10.996,
+   "t1": 11.623,
+   "line": 2
+  },
+  {
+   "w": "is",
+   "t0": 11.692,
+   "t1": 11.831,
+   "line": 2
+  },
+  {
+   "w": "falling",
+   "t0": 11.901,
+   "t1": 12.249,
+   "line": 2
+  },
+  {
+   "w": "short",
+   "t0": 12.318,
+   "t1": 12.527,
+   "line": 2
+  },
+  {
+   "w": "of",
+   "t0": 12.596,
+   "t1": 12.666,
+   "line": 2
+  },
+  {
+   "w": "its",
+   "t0": 12.77,
+   "t1": 12.875,
+   "line": 2
+  },
+  {
+   "w": "own",
+   "t0": 12.944,
+   "t1": 13.153,
+   "line": 2
+  },
+  {
+   "w": "revenue",
+   "t0": 13.223,
+   "t1": 13.501,
+   "line": 2
+  },
+  {
+   "w": "target.",
+   "t0": 13.918,
+   "t1": 14.405,
+   "line": 2
+  },
+  {
+   "w": "The",
+   "t0": 14.677,
+   "t1": 14.816,
+   "line": 3
+  },
+  {
+   "w": "Nasdaq",
+   "t0": 14.955,
+   "t1": 15.373,
+   "line": 3
+  },
+  {
+   "w": "fell",
+   "t0": 15.442,
+   "t1": 15.651,
+   "line": 3
+  },
+  {
+   "w": "2.4%,",
+   "t0": 15.72,
+   "t1": 17.135,
+   "line": 3
+  },
+  {
+   "w": "and",
+   "t0": 17.158,
+   "t1": 17.181,
+   "line": 3
+  },
+  {
+   "w": "the",
+   "t0": 17.251,
+   "t1": 17.32,
+   "line": 3
+  },
+  {
+   "w": "S&P",
+   "t0": 17.46,
+   "t1": 17.807,
+   "line": 3
+  },
+  {
+   "w": "500",
+   "t0": 17.877,
+   "t1": 18.016,
+   "line": 3
+  },
+  {
+   "w": "lost",
+   "t0": 18.086,
+   "t1": 18.781,
+   "line": 3
+  },
+  {
+   "w": "1.5%.",
+   "t0": 18.92,
+   "t1": 20.59,
+   "line": 3
+  },
+  {
+   "w": "The",
+   "t0": 20.933,
+   "t1": 21.072,
+   "line": 4
+  },
+  {
+   "w": "jobs",
+   "t0": 21.211,
+   "t1": 21.35,
+   "line": 4
+  },
+  {
+   "w": "report",
+   "t0": 21.42,
+   "t1": 21.768,
+   "line": 4
+  },
+  {
+   "w": "added",
+   "t0": 21.837,
+   "t1": 21.976,
+   "line": 4
+  },
+  {
+   "w": "a",
+   "t0": 22.116,
+   "t1": 22.15,
+   "line": 4
+  },
+  {
+   "w": "twist:",
+   "t0": 22.185,
+   "t1": 23.113,
+   "line": 4
+  },
+  {
+   "w": "the",
+   "t0": 23.136,
+   "t1": 23.159,
+   "line": 4
+  },
+  {
+   "w": "economy",
+   "t0": 23.229,
+   "t1": 23.716,
+   "line": 4
+  },
+  {
+   "w": "unexpectedly",
+   "t0": 23.785,
+   "t1": 24.62,
+   "line": 4
+  },
+  {
+   "w": "lost",
+   "t0": 24.794,
+   "t1": 24.968,
+   "line": 4
+  },
+  {
+   "w": "jobs",
+   "t0": 25.037,
+   "t1": 25.316,
+   "line": 4
+  },
+  {
+   "w": "in",
+   "t0": 25.35,
+   "t1": 25.385,
+   "line": 4
+  },
+  {
+   "w": "November.",
+   "t0": 25.455,
+   "t1": 26.568,
+   "line": 4
+  },
+  {
+   "w": "Why",
+   "t0": 26.849,
+   "t1": 27.058,
+   "line": 5
+  },
+  {
+   "w": "it",
+   "t0": 27.127,
+   "t1": 27.197,
+   "line": 5
+  },
+  {
+   "w": "matters",
+   "t0": 27.266,
+   "t1": 27.614,
+   "line": 5
+  },
+  {
+   "w": "to",
+   "t0": 27.684,
+   "t1": 27.753,
+   "line": 5
+  },
+  {
+   "w": "you:",
+   "t0": 27.823,
+   "t1": 28.692,
+   "line": 5
+  },
+  {
+   "w": "a",
+   "t0": 28.727,
+   "t1": 28.797,
+   "line": 5
+  },
+  {
+   "w": "few",
+   "t0": 28.866,
+   "t1": 29.075,
+   "line": 5
+  },
+  {
+   "w": "tech",
+   "t0": 29.145,
+   "t1": 29.353,
+   "line": 5
+  },
+  {
+   "w": "giants",
+   "t0": 29.458,
+   "t1": 29.771,
+   "line": 5
+  },
+  {
+   "w": "are",
+   "t0": 29.84,
+   "t1": 29.91,
+   "line": 5
+  },
+  {
+   "w": "a",
+   "t0": 30.119,
+   "t1": 30.212,
+   "line": 5
+  },
+  {
+   "w": "big",
+   "t0": 30.304,
+   "t1": 30.397,
+   "line": 5
+  },
+  {
+   "w": "slice",
+   "t0": 30.466,
+   "t1": 30.745,
+   "line": 5
+  },
+  {
+   "w": "of",
+   "t0": 30.779,
+   "t1": 30.814,
+   "line": 5
+  },
+  {
+   "w": "the",
+   "t0": 30.884,
+   "t1": 30.953,
+   "line": 5
+  },
+  {
+   "w": "S&P",
+   "t0": 31.092,
+   "t1": 31.44,
+   "line": 5
+  },
+  {
+   "w": "500,",
+   "t0": 31.51,
+   "t1": 32.449,
+   "line": 5
+  },
+  {
+   "w": "so",
+   "t0": 32.484,
+   "t1": 32.692,
+   "line": 5
+  },
+  {
+   "w": "if",
+   "t0": 32.762,
+   "t1": 32.832,
+   "line": 5
+  },
+  {
+   "w": "your",
+   "t0": 32.936,
+   "t1": 33.04,
+   "line": 5
+  },
+  {
+   "w": "401(k)",
+   "t0": 33.11,
+   "t1": 33.771,
+   "line": 5
+  },
+  {
+   "w": "tracks",
+   "t0": 33.806,
+   "t1": 34.084,
+   "line": 5
+  },
+  {
+   "w": "it,",
+   "t0": 34.153,
+   "t1": 34.536,
+   "line": 5
+  },
+  {
+   "w": "you",
+   "t0": 34.571,
+   "t1": 34.779,
+   "line": 5
+  },
+  {
+   "w": "feel",
+   "t0": 34.849,
+   "t1": 35.127,
+   "line": 5
+  },
+  {
+   "w": "days",
+   "t0": 35.232,
+   "t1": 35.336,
+   "line": 5
+  },
+  {
+   "w": "like",
+   "t0": 35.406,
+   "t1": 35.545,
+   "line": 5
+  },
+  {
+   "w": "this.",
+   "t0": 35.614,
+   "t1": 36.449,
+   "line": 5
+  },
+  {
+   "w": "The",
+   "t0": 36.71,
+   "t1": 36.78,
+   "line": 6
+  },
+  {
+   "w": "Fed",
+   "t0": 36.919,
+   "t1": 37.127,
+   "line": 6
+  },
+  {
+   "w": "meets",
+   "t0": 37.197,
+   "t1": 37.406,
+   "line": 6
+  },
+  {
+   "w": "next",
+   "t0": 37.475,
+   "t1": 37.684,
+   "line": 6
+  },
+  {
+   "w": "week,",
+   "t0": 37.753,
+   "t1": 38.171,
+   "line": 6
+  },
+  {
+   "w": "and",
+   "t0": 38.24,
+   "t1": 38.31,
+   "line": 6
+  },
+  {
+   "w": "markets",
+   "t0": 38.38,
+   "t1": 38.727,
+   "line": 6
+  },
+  {
+   "w": "still",
+   "t0": 38.867,
+   "t1": 39.006,
+   "line": 6
+  },
+  {
+   "w": "expect",
+   "t0": 39.075,
+   "t1": 39.423,
+   "line": 6
+  },
+  {
+   "w": "a",
+   "t0": 39.493,
+   "t1": 39.562,
+   "line": 6
+  },
+  {
+   "w": "rate",
+   "t0": 39.667,
+   "t1": 39.771,
+   "line": 6
+  },
+  {
+   "w": "hike.",
+   "t0": 39.806,
+   "t1": 40.467,
+   "line": 6
+  },
+  {
+   "w": "So",
+   "t0": 40.798,
+   "t1": 41.007,
+   "line": 7
+  },
+  {
+   "w": "all",
+   "t0": 41.146,
+   "t1": 41.355,
+   "line": 7
+  },
+  {
+   "w": "eyes",
+   "t0": 41.424,
+   "t1": 41.772,
+   "line": 7
+  },
+  {
+   "w": "stay",
+   "t0": 41.876,
+   "t1": 41.981,
+   "line": 7
+  },
+  {
+   "w": "on",
+   "t0": 42.05,
+   "t1": 42.259,
+   "line": 7
+  },
+  {
+   "w": "one",
+   "t0": 42.328,
+   "t1": 42.537,
+   "line": 7
+  },
+  {
+   "w": "chipmaker.",
+   "t0": 42.607,
+   "t1": 43.441,
+   "line": 7
+  }
+ ],
+ "sources": [
+  {
+   "t0": 0,
+   "t1": 9.4,
+   "text": "Source: AP, Kiplinger, Reuters"
+  },
+  {
+   "t0": 9.4,
+   "t1": 14.6,
+   "text": "Source: WSJ via Reuters, Kiplinger"
+  },
+  {
+   "t0": 14.6,
+   "t1": 20.9,
+   "text": "Data: AP, Kiplinger, FRED"
+  },
+  {
+   "t0": 20.9,
+   "t1": 26.8,
+   "text": "Source: BLS, Reuters, Kiplinger"
+  },
+  {
+   "t0": 26.8,
+   "t1": 36.7,
+   "text": "Source: Yahoo Finance, Reuters"
+  },
+  {
+   "t0": 36.7,
+   "t1": 40.6,
+   "text": "Source: Reuters, Kiplinger, AP"
+  }
+ ],
+ "accent": [
+  255,
+  176,
+  59
+ ],
+ "grade": [
+  0.84,
+  0.97,
+  1.1
+ ],
+ "drift": true,
+ "no_fade_in": true,
+ "no_fade_out": true,
+ "sfx": [
+  {
+   "file": "sfx/fall_tone.wav",
+   "t": 0.0,
+   "db": -24
+  },
+  {
+   "file": "sfx/whoosh_soft.wav",
+   "t": 2.7,
+   "db": -24
+  },
+  {
+   "file": "sfx/whoosh_soft.wav",
+   "t": 4.8,
+   "db": -24
+  },
+  {
+   "file": "sfx/whoosh_soft.wav",
+   "t": 7.0,
+   "db": -24
+  },
+  {
+   "file": "sfx/whoosh_soft.wav",
+   "t": 9.1,
+   "db": -24
+  },
+  {
+   "file": "sfx/whoosh_soft.wav",
+   "t": 12.7,
+   "db": -24
+  },
+  {
+   "file": "sfx/whoosh_soft.wav",
+   "t": 14.3,
+   "db": -24
+  },
+  {
+   "file": "sfx/whoosh_soft.wav",
+   "t": 17.7,
+   "db": -24
+  },
+  {
+   "file": "sfx/whoosh_soft.wav",
+   "t": 20.6,
+   "db": -24
+  },
+  {
+   "file": "sfx/whoosh_soft.wav",
+   "t": 23.7,
+   "db": -24
+  },
+  {
+   "file": "sfx/whoosh_soft.wav",
+   "t": 26.5,
+   "db": -24
+  },
+  {
+   "file": "sfx/whoosh_soft.wav",
+   "t": 30.2,
+   "db": -24
+  },
+  {
+   "file": "sfx/whoosh_soft.wav",
+   "t": 33.7,
+   "db": -24
+  },
+  {
+   "file": "sfx/whoosh_soft.wav",
+   "t": 36.4,
+   "db": -24
+  },
+  {
+   "file": "sfx/whoosh_soft.wav",
+   "t": 40.3,
+   "db": -24
+  },
+  {
+   "file": "sfx/whoosh_soft.wav",
+   "t": 43.4,
+   "db": -24
+  },
+  {
+   "file": "sfx/tick_number.wav",
+   "t": 15.2,
+   "db": -22
+  },
+  {
+   "file": "sfx/fall_tone.wav",
+   "t": 18.3,
+   "db": -26
+  },
+  {
+   "file": "sfx/tick_number.wav",
+   "t": 0.05,
+   "db": -24
+  }
+ ],
+ "music": "../../assets/audio/music/vm_bed_1.mp3",
+ "cap_max_words": 5,
+ "cap_lead": 0.25
+}

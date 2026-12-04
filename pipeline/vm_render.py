@@ -12,6 +12,7 @@ F = 'fonts/'
 GREEN, RED, GOLD, WHITE, MUTED = (46, 204, 113), (235, 77, 75), (255, 209, 102), (255, 255, 255), (170, 182, 196)
 spec = json.load(open(sys.argv[1])); OUT = sys.argv[2]
 TOTAL = spec['total']
+if spec.get('accent'): GOLD = tuple(spec['accent'])
 
 def font(name, size): return ImageFont.truetype(F + name, size)
 FT = {k: font(*v) for k, v in {
@@ -81,11 +82,11 @@ def card_quotes(d, c, p):
         a = ease((p - j * 0.45) / 0.5); y = 560 + j * 330 + (1 - a) * 30
         panel(d, (90, y, 990, y + 290), int(200 * a))
         d.text((140, y + 32), q['name'], font=FT['lab'], fill=MUTED + (int(255 * a),))
-        d.text((140, y + 90), q['value'], font=FT['num'], fill=WHITE + (int(255 * a),))
+        d.text((140, y + 90), count_str(q['value'], p - j * 0.45), font=FT['num'], fill=WHITE + (int(255 * a),))
         col = GREEN if q['up'] else RED
         cw = d.textlength(q['change'], font=FT['numS'])
         if q['change'] and q.get('arrow', True): tri(d, 940 - cw - 34, y + 62, 18, q['up'], col + (int(255 * a),))
-        d.text((945 - cw, y + 28), q['change'], font=FT['numS'], fill=col + (int(255 * a),))
+        d.text((945 - cw, y + 28), count_str(q['change'], p - j * 0.45), font=FT['numS'], fill=col + (int(255 * a),))
 
 def card_stock(d, c, p):
     a = ease(p / 0.5); y = 620 + (1 - a) * 30
@@ -146,25 +147,59 @@ def card_quote(d, c, p):
     b = ease((p - 0.8) / 0.5)
     d.text((140, y + h - 90), c['by'], font=FT['src'], fill=MUTED + (int(240 * b),))
 
-CARDS = dict(tribute=card_tribute, quote=card_quote, hook=card_hook, chart=card_chart, quotes=card_quotes, stock=card_stock, text=card_text, end=card_end)
+import re
+def count_str(sv, p, dur=0.6):
+    # numbers in the string count up to their final value within `dur` seconds (rule h); final text is exact
+    k = ease(p / dur)
+    if k >= 1: return sv
+    def rep(m):
+        txt = m.group(0); dec = len(txt.split('.')[1]) if '.' in txt else 0
+        v = float(txt.replace(',', '')) * k
+        return f'{v:,.{dec}f}' if ',' in txt else f'{v:.{dec}f}'
+    return re.sub(r'\d[\d,]*(?:\.\d+)?', rep, sv)
+
+def card_big(d, c, p):
+    # hook card: finished at p=0 when c['p0'] is set (frame 0 = thumbnail), gentle drift afterwards
+    p = p + c.get('p0', 0)
+    a = ease(p / 0.4); y = 560 + (1 - a) * 30 - min(p, 6) * 4
+    col = RED if not c.get('up') else GREEN
+    panel(d, (80, y, 1000, y + 640), int(215 * a))
+    d.text((130, y + 40), c['kicker'], font=FT['lab'], fill=GOLD + (int(255 * a),))
+    fbig = font('Poppins-Bold.ttf', 132)
+    d.text((126, y + 100), c['name'], font=fbig, fill=WHITE + (int(255 * a),))
+    fm = font('IBMPlexMono-Bold.ttf', 150)
+    tri(d, 185, y + 375, 44, bool(c.get('up')), col + (int(255 * a),))
+    d.text((260, y + 268), count_str(c['move'], p), font=fm, fill=col + (int(255 * a),))
+    for i, ln in enumerate(c.get('sub', [])):
+        d.text((130, y + 480 + i * 56), ln, font=FT['h2'], fill=WHITE + (int(235 * a),))
+
+CARDS = dict(big=card_big, tribute=card_tribute, quote=card_quote, hook=card_hook, chart=card_chart, quotes=card_quotes, stock=card_stock, text=card_text, end=card_end)
 
 # ---------- captions ----------
+def cap_chunks(ch):
+    # display window per chunk: from up to cap_lead s before its first word (never before the previous chunk ends)
+    # to 0.15 s after its last word (min 0.4 s), never past the next chunk's start. Shared with captions_srt.py.
+    raw = [(c[0]['t0'], c[-1]['t1'], c) for c in ch]; out = []; prev_end = 0.0
+    for i, (a, b, c) in enumerate(raw):
+        nxt = raw[i + 1][0] - spec.get('cap_lead', 0.05) if i + 1 < len(raw) else b + 0.6
+        end = max(min(max(b + 0.15, a + 0.4), nxt), b)
+        st = max(prev_end, a - spec.get('cap_lead', 0.05), 0.0)
+        out.append((a, b, c, st, end)); prev_end = end
+    return out
 words = spec['words']
 def caption_layer(d, t):
     # group words into chunks of <=4 words within the same line
     if not hasattr(caption_layer, 'chunks'):
         ch, cur = [], []
         for w in words:
-            if cur and (len(cur) >= 4 or w['line'] != cur[-1]['line'] or cur[-1]['w'][-1] in '.,?!'
-                        or sum(len(x['w']) + 1 for x in cur) + len(w['w']) > 28):  # keep chunks inside 1080 px
+            if cur and (len(cur) >= spec.get('cap_max_words', 4) or w['line'] != cur[-1]['line'] or cur[-1]['w'][-1] in '.,?!'
+                        or sum(len(x['w']) + 1 for x in cur) + len(w['w']) > spec.get('cap_max_chars', 28)):  # keep chunks inside 1080 px
                 ch.append(cur); cur = []
             cur.append(w)
         if cur: ch.append(cur)
-        caption_layer.chunks = [(c[0]['t0'], c[-1]['t1'], c) for c in ch]
-    for i, (a, b, c) in enumerate(caption_layer.chunks):
-        nxt = caption_layer.chunks[i + 1][0] if i + 1 < len(caption_layer.chunks) else b + 0.6
-        end = min(max(b + 0.15, a + 0.4), nxt)
-        if a - 0.05 <= t < end:
+        caption_layer.chunks = cap_chunks(ch)
+    for a, b, c, st, end in caption_layer.chunks:
+        if st <= t < end:
             f = FT['cap']; sp = d.textlength(' ', font=f)
             ws = [x['w'] for x in c]; tw = sum(d.textlength(x, font=f) for x in ws) + sp * (len(ws) - 1)
             x = W / 2 - tw / 2; y = 1360
@@ -208,7 +243,7 @@ def clip_frame(seg, t):
 
 yy, xx = np.mgrid[0:H, 0:W]
 VIG = np.clip(1 - 0.6 * (((xx - W / 2) / (W / 1.25)) ** 2 + ((yy - H / 2) / (H / 1.35)) ** 2), 0.3, 1)[..., None].astype(np.float32)
-GRADE = np.array([1.05, 0.98, 0.86], np.float32)  # BGR: cool navy-teal
+GRADE = np.array(spec.get('grade', [1.05, 0.98, 0.86]), np.float32)  # BGR: default cool navy-teal
 
 def bg(t):
     fr = None
@@ -233,7 +268,12 @@ def overlay(t):
         if c and s['t0'] <= t <= s['t1']:
             lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay, 'RGBA')
             CARDS[c['type']](ld, c, t - s['t0'])
-            fo = env(t, s['t0'], s['t1'], 0.01, 0.35)
+            if spec.get('drift'):
+                pp = t - s['t0']; sc = 1.0 + 0.025 * min(1, pp / max(0.1, s['t1'] - s['t0']))
+                if c['type'] != 'big' or pp > 0:
+                    lw, lh = int(W * sc), int(H * sc)
+                    lay = lay.resize((lw, lh), Image.BILINEAR).crop(((lw - W) // 2, (lh - H) // 2, (lw - W) // 2 + W, (lh - H) // 2 + H))
+            fo = env(t, s['t0'], s['t1'], 0.01, 0.35) if not c.get('p0') else min(1.0, max(0.0, (s['t1'] - t) / 0.35))
             if fo < 1: lay.putalpha(lay.getchannel('A').point(lambda v: int(v * fo)))
             img = Image.alpha_composite(img, lay); d = ImageDraw.Draw(img, 'RGBA')
     caption_layer(d, t)
@@ -255,6 +295,6 @@ for n in range(N):
     t = n / FPS
     fr = bg(t); ov = overlay(t)
     a = ov[..., 3:4]; fr = fr * (1 - a) + ov[..., :3][..., ::-1] * a
-    g = min(1, t / 0.3, (TOTAL - t) / 0.5)
+    g = min(1, 1 if spec.get('no_fade_in') else t / 0.3, 1 if spec.get('no_fade_out') else (TOTAL - t) / 0.5)
     ff.stdin.write((np.clip(fr * g, 0, 1) * 255).astype(np.uint8).tobytes())
 ff.stdin.close(); ff.wait(); print('rendered', N, 'frames')

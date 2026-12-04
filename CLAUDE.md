@@ -13,6 +13,17 @@ Brand promise: **"Every number, checked."** The owner speaks Turkish: every mess
 7. **Don't label footage as a place it isn't** (no "Omaha" over another city).
 8. Never write API keys into any file or commit. They come from environment variables only.
 9. Do not reply to or moderate YouTube comments.
+10. **Quality rules (owner's decisions, 4 Dec 2026; they override the rest of this file where they conflict):**
+   (a) NUMBER CONSISTENCY: every spoken number matches the on-screen card and the description (same figure or an explicitly rounded form: "about 12%" for −12.5%, never "more than 11%"). After stt_check build a side-by-side table (transcript / spec.json cards / description) and fix any mismatch before publishing. The fact-checker gets the final script, card texts and description together.
+   (b) FRESHNESS: the evening video covers TODAY's session and today's confirmed stories; never present older news as new.
+   (c) PACING AND LOOK: no card or visual on screen longer than 4 s (change clip or card at least every 4 s); make the look visibly different from the last videos in data/log.json (footage mood, accent colour, chart types, layouts).
+   (d) OUTRO: end card ≤1 s (or overlaid on the last content frame); the last line flows back into the opening so the Short loops.
+   (e) FIRST FRAME = THUMBNAIL: frame 0 shows the finished hook visual (final numbers, no mid-count, no fade from black, headline readable). Renderer: `"no_fade_in": true`, hook card `"type": "big"` with `"p0": 1.0`.
+   (f) MAX 3 KEY NUMBERS spoken per video; every other figure goes into the description.
+   (g) HOOKS: open with a surprising contrast, a famous name or a direct stake for the viewer; include one plain "why this matters to you" line (savings, 401(k), mortgage, prices).
+   (h) MOTION: numbers count to their value (≤0.6 s), charts draw on, cards slide/scale in (`"drift": true`); no card completely still.
+   (i) SOUND DESIGN: subtle whoosh on scene changes, tick when a number lands, short rise/fall tone for up/down moves (spec `sfx` list, see pipeline/mix.py), ~20 dB under the voice, never masking words; final ~-14 LUFS.
+   (j) TITLES: natural, grammatical US English; reread each title as a native copy editor before publishing.
 
 ## 1. Accounts and IDs
 - YouTube channel: Verified Markets, published through **Buffer**: organization "My organization" `6b10adc856f21532041c22bb`, channel `6b10bbeb8541f09ecb27293c`. (Sekine and Worth It Job are in the same Buffer org — never touch them.)
