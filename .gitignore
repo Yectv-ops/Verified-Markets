@@ -7,3 +7,6 @@ tts/
 *.mp3
 *.wav
 .env
+
+# Brand assets must be committed (4 Dec 2026)
+!assets/audio/**
